@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="gnoconnect:rpc" content="https://rpc.latest.testnets.gno.land:443" />
+    <meta name="gnoconnect:chainid" content="onyx-1" />
+    <meta name="gnoconnect:txdomains" content="auto" />
+    <title>Gno Gallery — NFT Marketplace</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gno Gallery home">
+        <span class="brand-mark">G</span>
+        <span>GNO<span class="brand-light">GALLERY</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="network-pill"><span class="network-dot"></span> <span id="network-label">ONYX TESTNET</span></span>
+        <button id="connect-button" class="button button-outline" type="button">Connect Adena</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A GNO LAND COLLECTIVE</p>
+          <h1>Own a piece<br />of <span>the chain.</span></h1>
+          <p class="hero-description">
+            Mint, collect, and trade on-chain. Every move is signed by you and settled in GNOT.
+          </p>
+          <a class="button button-primary" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card">
+            <div class="art-glyph">G</div>
+            <span>GENESIS / 001</span>
+          </div>
+          <span class="art-coordinate">42° 36' 11.8"</span>
+          <span class="art-index">ON-CHAIN<br />BY DESIGN</span>
+        </div>
+      </section>
+
+      <section class="notice-row" aria-live="polite">
+        <p id="status-message" class="status-message">Loading the collection…</p>
+        <button id="refresh-button" class="text-button" type="button">Refresh collection</button>
+      </section>
+
+      <section id="collection" class="collection-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE ARCHIVE</p>
+            <h2>On-chain collection</h2>
+          </div>
+          <span id="collection-count" class="count-label">0 PIECES</span>
+        </div>
+        <div id="nft-grid" class="nft-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-mark">✳</span>
+          <h3>The first piece is waiting.</h3>
+          <p>Connect Adena and mint an NFT to start the collection.</p>
+        </div>
+      </section>
+
+      <section id="mint" class="mint-section">
+        <div class="mint-intro">
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h2>Mint a new<br /><span>original.</span></h2>
+          <p>Provide an image and metadata URI hosted on HTTPS or IPFS. Minting costs <strong>1 GNOT</strong> plus network gas.</p>
+        </div>
+        <form id="mint-form" class="mint-form">
+          <label>
+            <span>Artwork name</span>
+            <input name="name" type="text" maxlength="80" placeholder="e.g. First Light" required />
+          </label>
+          <label>
+            <span>Description <small>Optional</small></span>
+            <textarea name="description" rows="3" maxlength="500" placeholder="A few words about the piece"></textarea>
+          </label>
+          <label>
+            <span>Image URI</span>
+            <input name="imageURI" type="url" maxlength="2048" placeholder="ipfs://… or https://…" required />
+          </label>
+          <label>
+            <span>Metadata URI</span>
+            <input name="metadataURI" type="url" maxlength="2048" placeholder="ipfs://… or https://…" required />
+          </label>
+          <button class="button button-primary button-wide" type="submit">Mint for 1 GNOT <span aria-hidden="true">↗</span></button>
+          <p class="form-caption">Adena will show the transaction and gas estimate before you approve.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>GNO GALLERY</span>
+      <span id="network-footer">TESTNET EXPERIENCE · ONYX</span>
+      <a href="https://faucet.gno.land" target="_blank" rel="noreferrer">Get test GNOT ↗</a>
+    </footer>
+  </body>
+</html>
